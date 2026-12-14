@@ -93,6 +93,7 @@ a{color:inherit;text-decoration:none}
 .site .go{display:inline-block;padding:6px 14px;font:700 12px 'Oswald';letter-spacing:.2em;color:#fff;transform:skewX(-8deg)}
 .site.s1 .go{background:var(--pri)} .site.s2 .go{background:var(--cat)}
 .site .url{display:block;margin-top:8px;font-family:'Share Tech Mono';font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.site:last-child:nth-child(odd){grid-column:1/-1;min-height:240px}
 @media(max-width:760px){.sites{grid-template-columns:1fr}.site{min-height:240px}}
 
 /* 차고 : 작은 사이트들 (출발 그리드 슬롯) */
@@ -174,11 +175,12 @@ const CONFIG = {
   sites  : [
     { no:'1', kick:'TISTORY · BLOG', title:'NUMBER1', desc:'No.9 NINE × No.3 RUBY — 레이븐 시즌 기록', go:'ENTER BLOG',
       url:'https://nickruby93.tistory.com/', img:'https://tistory1.daumcdn.net/tistory/9133761/skin/images/n1_mwwde0zlsexxg.jpg' },
-    { no:'2', kick:'PALELY · HOME', title:'VICTORY', desc:'palely.me/@ch3stnut', go:'ENTER HOME',
-      url:'https://palely.me/@ch3stnut/#home', img:'' }
+    { no:'2', kick:'PALELY · HOME', title:'VICTORY', desc:'캐, 유저 프롬프트', go:'ENTER HOME',
+      url:'https://palely.me/@ch3stnut/#home', img:'' },
+    { no:'3', kick:'TISTORY · BLOG', title:'PADDOCK', desc:'No.9 NINE X Dr. RUBY - 패독 사내연애', go:'ENTER BLOG',
+      url:'https://nyngrub.tistory.com/', img:'' }
   ],
   garage : [
-    { ic:'🏁', title:'레이싱 발췌기', sub:'MOTIVO · EXCERPT', url:'https://chacha-i.github.io/motivo/' },
     { ic:'🐈‍⬛', title:"NINE's iPhone", sub:'No.9 · SMARTPHONE', url:'https://chacha-i.github.io/smartphone-/' },
     { ic:'🐇', title:"Ruby's iPhone", sub:'No.3 · SMARTPHONE', url:'https://chacha-i.github.io/Ruby-smartphone/' }
   ],
