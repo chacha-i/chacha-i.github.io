@@ -69,7 +69,29 @@ a{color:inherit;text-decoration:none}
 .pf-stats li{display:flex;gap:8px;align-items:baseline;padding:7px 10px;background:#000;border:1px solid #23263a}
 .pf-stats span{font-family:'Share Tech Mono';font-size:10px;letter-spacing:.2em;color:var(--muted);flex:none}
 .pf-stats b{font-size:14px;color:#fff}
+.pf-bio:empty{display:none}
+.pf-stats b small{font-size:11px;color:var(--muted);font-weight:400;margin-left:4px}
 @media(max-width:700px){.profile{grid-template-columns:1fr;text-align:left}.avatar{width:150px}}
+
+/* 플래그 룰 : GREEN / RED / NOTE */
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 34px}
+.flag{position:relative;padding:18px 18px 16px 22px;background:#000;border:1px solid var(--line);overflow:hidden}
+.flag::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--fc)}
+.flag::after{content:'';position:absolute;right:-18px;top:-18px;width:90px;height:90px;opacity:.14;transform:rotate(12deg);background:var(--fc);
+  -webkit-mask:repeating-conic-gradient(#000 0 25%,transparent 0 50%) 0 0/15px 15px;mask:repeating-conic-gradient(#000 0 25%,transparent 0 50%) 0 0/15px 15px}
+.flag.g{--fc:#14d46e}.flag.r{--fc:#e8123c}.flag.n{--fc:#f5f3f7;grid-column:1/-1}
+.flag h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:'Saira Condensed';font-style:italic;font-weight:800;font-size:22px;letter-spacing:.18em;color:var(--fc)}
+.flag h3 .pole{position:relative;width:22px;height:18px;flex:none;background:var(--fc);clip-path:polygon(0 0,100% 12%,88% 50%,100% 88%,0 100%)}
+.flag.n h3 .pole{background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/6px 6px;clip-path:none;outline:1px solid #fff}
+.flag h3 small{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.flag ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.flag li{padding:5px 12px;border:1px solid color-mix(in srgb,var(--fc) 45%,transparent);background:color-mix(in srgb,var(--fc) 9%,transparent);
+  color:#fff;font-size:13.5px;font-weight:500;transform:skewX(-8deg)}
+.flag li>span{display:inline-block;transform:skewX(8deg)}
+.flag.r li>span::before{content:'✕ ';color:var(--fc);font-weight:700}
+.flag.g li>span::before{content:'● ';color:var(--fc);font-size:10px;vertical-align:1px}
+.flag.n li{border-style:dashed}
+@media(max-width:700px){.flags{grid-template-columns:1fr}}
 
 /* 섹션 제목 */
 .sec{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
@@ -146,6 +168,10 @@ footer p{margin:14px 0 0;font-family:'Share Tech Mono';font-size:11px;letter-spa
     </div>
   </section>
 
+  <!-- ===== 플래그 룰 ===== -->
+  <div class="sec"><h2>FLAG RULES</h2><small>GREEN · RED · NOTE</small></div>
+  <div class="flags" id="cfg-flags"></div>
+
   <!-- ===== 메인 사이트 ===== -->
   <div class="sec"><h2>STARTING GRID</h2><small>MAIN CHANNELS</small></div>
   <div class="sites" id="cfg-sites"></div>
@@ -168,10 +194,15 @@ footer p{margin:14px 0 0;font-family:'Share Tech Mono';font-size:11px;letter-spa
 const CONFIG = {
   handle : '@CHACHA-I · TEAM RAVEN',
   avatar : '',                       // 프로필 사진 (비우면 PHOTO 자리표시)
-  kicker : 'RAVEN · PIT CREW',
-  name   : 'PROFILE',
-  bio    : '여기에 소개 문구가 들어가요.\n줄바꿈도 그대로 보여요.',
-  stats  : [ ['NAME','—'], ['ROLE','—'], ['SINCE','—'], ['FAV','—'] ],
+  kicker : 'MOTIVO1 · No.9 NINE',
+  name   : '츄',
+  bio    : '',
+  stats  : [ ['NAME','츄'], ['성향','CBC'], ['WORLD','MOTIVO1'], ['DREAM','NINE'] ],
+  flags  : [
+    { cls:'g', title:'GREEN FLAG', sub:'WELCOME', items:['맘찍교류', '소통', '타드림구경', '로그'] },
+    { cls:'r', title:'RED FLAG', sub:'NO', items:['겹드견제', '허공저격', '마플 태우기', 'ONLY겹드와 허공 대화(합사)', '드림지우기', '미성년자'] },
+    { cls:'n', title:'NOTE', sub:'CHECK', items:['ONLY배려는 직멘', '탐라유입X로 통일'] }
+  ],
   sites  : [
     { no:'1', kick:'TISTORY · BLOG', title:'NUMBER1', desc:'No.9 NINE × No.3 RUBY — 레이븐 시즌 기록', go:'ENTER BLOG',
       url:'https://nickruby93.tistory.com/', img:'https://tistory1.daumcdn.net/tistory/9133761/skin/images/n1_mwwde0zlsexxg.jpg' },
@@ -197,7 +228,10 @@ $('cfg-kicker').textContent = CONFIG.kicker;
 $('cfg-name').textContent = CONFIG.name;
 $('cfg-bio').textContent = CONFIG.bio;
 $('cfg-stats').innerHTML = CONFIG.stats.map(s => '<li><span>' + esc(s[0]) + '</span><b>' + esc(s[1]) + '</b></li>').join('');
-$('cfg-sites').innerHTML = CONFIG.sites.map((s, i) =>
+$('cfg-flags').innerHTML = CONFIG.flags.map(f =>
+  '<div class="flag ' + f.cls + '"><h3><i class="pole"></i>' + esc(f.title) + ' <small>' + esc(f.sub) + '</small></h3><ul>' +
+  f.items.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ul></div>').join('');
+$('cfg-sites').innerHTML =CONFIG.sites.map((s, i) =>
   '<a class="site s' + (i % 2 + 1) + '" href="' + esc(s.url) + '">' +
   (s.img ? '<div class="img" style="background-image:url(\'' + esc(s.img) + '\')"></div>' : '') +
   '<span class="no">' + esc(s.no) + '</span><div class="tx"><p class="kick">' + esc(s.kick) + '</p><h3>' + esc(s.title) + '</h3>' +
