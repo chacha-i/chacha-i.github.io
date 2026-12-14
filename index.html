@@ -115,7 +115,8 @@ a{color:inherit;text-decoration:none}
 .site .go{display:inline-block;padding:6px 14px;font:700 12px 'Oswald';letter-spacing:.2em;color:#fff;transform:skewX(-8deg)}
 .site.s1 .go{background:var(--pri)} .site.s2 .go{background:var(--cat)}
 .site .url{display:block;margin-top:8px;font-family:'Share Tech Mono';font-size:10px;letter-spacing:.12em;color:var(--muted)}
-.site:last-child:nth-child(odd){grid-column:1/-1;min-height:400px}
+.site:last-child:nth-child(odd){grid-column:1/-1;min-height:260px}
+.site:last-child:nth-child(odd):has(.img){min-height:400px}
 @media(max-width:760px){.sites{grid-template-columns:1fr}.site,.site:last-child:nth-child(odd){min-height:320px}}
 
 /* 차고 : 작은 사이트들 (출발 그리드 슬롯) */
@@ -206,10 +207,10 @@ const CONFIG = {
   sites  : [
     { no:'1', kick:'TISTORY · BLOG', title:'NUMBER1', desc:'No.9 NINE × No.3 RUBY — 레이븐 시즌 기록', go:'ENTER BLOG',
       url:'https://nickruby93.tistory.com/', img:'images/number1.jpg', pos:'center 25%' },
-    { no:'2', kick:'PALELY · HOME', title:'VICTORY', desc:'캐, 유저 프롬프트', go:'ENTER HOME',
-      url:'https://palely.me/@ch3stnut/#home', img:'' },
-    { no:'3', kick:'TISTORY · BLOG', title:'CHAMPION', desc:'No.9 NINE X Dr. RUBY - 패독 사내연애', go:'ENTER BLOG',
-      url:'https://nyngrub.tistory.com/', img:'images/champion.jpg', pos:'center 34%' }
+    { no:'2', kick:'TISTORY · BLOG', title:'CHAMPION', desc:'No.9 NINE X Dr. RUBY - 패독 사내연애', go:'ENTER BLOG',
+      url:'https://nyngrub.tistory.com/', img:'images/champion.jpg', pos:'center 34%' },
+    { no:'3', kick:'PALELY · HOME', title:'VICTORY', desc:'캐, 유저 프롬프트', go:'ENTER HOME', cls:2,
+      url:'https://palely.me/@ch3stnut/#home', img:'' }
   ],
   garage : [
     { ic:'🐈‍⬛', title:"NINE's iPhone", sub:'No.9 · SMARTPHONE', url:'https://chacha-i.github.io/smartphone-/' },
@@ -233,7 +234,7 @@ $('cfg-flags').innerHTML = CONFIG.flags.map(f =>
   '<div class="flag ' + f.cls + '"><h3><i class="pole"></i>' + esc(f.title) + ' <small>' + esc(f.sub) + '</small></h3><ul>' +
   f.items.map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ul></div>').join('');
 $('cfg-sites').innerHTML =CONFIG.sites.map((s, i) =>
-  '<a class="site s' + (i % 2 + 1) + '" href="' + esc(s.url) + '">' +
+  '<a class="site s' + (s.cls || 1) + '" href="' + esc(s.url) + '">' +
   (s.img ? '<div class="img" style="background-image:url(\'' + esc(s.img) + '\');--pos:' + esc(s.pos || 'center 30%') + '"></div>' : '') +
   '<span class="no">' + esc(s.no) + '</span><div class="tx"><p class="kick">' + esc(s.kick) + '</p><h3>' + esc(s.title) + '</h3>' +
   '<p>' + esc(s.desc) + '</p><span class="go">' + esc(s.go) + ' ▶</span><span class="url">' + esc(s.url.replace(/^https?:\/\//, '')) + '</span></div></a>').join('');
