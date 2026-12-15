@@ -71,8 +71,8 @@ svg{display:block}
 .pf-stats span{display:block;font:700 14px/1.3 var(--race);color:var(--soft)}
 .pf-stats b{font:400 22px/1.25 'Jua',sans-serif}
 
-/* ---------- 트랙 : 푸딩 카트가 달려요 ---------- */
-.track{position:relative;height:92px;margin:38px calc(50% - 50vw) 34px;overflow:hidden;background:var(--ink);
+/* ---------- 트랙 : 토끼 카트가 달려요 ---------- */
+.track{position:relative;height:116px;margin:38px calc(50% - 50vw) 34px;overflow:hidden;background:var(--ink);
   border-block:12px solid;border-image:repeating-linear-gradient(90deg,var(--berry) 0 34px,var(--cream) 34px 68px) 12}
 .track::before{content:'';position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2px;background:repeating-linear-gradient(90deg,var(--custard) 0 38px,transparent 38px 76px)}
 .kart{position:absolute;left:0;bottom:4px;width:104px;animation:drive 13s linear infinite}
@@ -140,7 +140,7 @@ footer p{margin:14px 0 0;font:700 15px var(--race);color:var(--soft)}
   .flags,.sites,.site:last-child:nth-child(odd){grid-template-columns:1fr}
   .site:last-child:nth-child(odd) .pic{order:0;min-height:230px}
   .site:last-child:nth-child(odd) .pic::after{display:none}
-  .site:last-child:nth-child(odd) .no{right:14px;top:14px}
+  .site:last-child:nth-child(odd) .no{right:14px;top:auto;bottom:14px}
   .lights{gap:6px;padding:10px 14px}.lights svg{width:38px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.kart{left:12%}}
@@ -206,12 +206,20 @@ footer p{margin:14px 0 0;font:700 15px var(--race);color:var(--soft)}
       <g fill="#ff6f6a" opacity=".6" filter="url(#b2)"><ellipse cx="63" cy="158" rx="10" ry="6"/><ellipse cx="137" cy="158" rx="10" ry="6"/></g>
     </symbol>
 
-    <symbol id="kart" viewBox="0 0 130 78">
+    <symbol id="kart" viewBox="0 -25 130 103">
       <ellipse cx="66" cy="75" rx="58" ry="3" fill="#000" opacity=".45"/>
-      <path d="M40 36 46 10C48 3 78 3 80 10L86 36Z" fill="url(#gBody)"/>
-      <path d="M46 10C48 3 78 3 80 10L82 18C79 25 74 22 72 17 69 14 66 25 61 20 58 14 52 24 45 17Z" fill="url(#gCar)"/><ellipse cx="63" cy="8.500" rx="15" ry="2.800" fill="url(#gTop)"/>
-      <g fill="#3f1a08"><circle cx="69" cy="27" r="2.500"/><circle cx="79" cy="27" r="2.500"/></g>
-      <path d="M50 22 47 33" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+      <!-- 딸기 헬멧 토끼 -->
+      <g><path d="M53 4C43-4 33-15 35-20 39-25 54-14 61 0Z" fill="#fff6f0"/><path d="M53 4C43-4 33-15 35-20 39-25 54-14 61 0Z" fill="url(#gBall)" opacity=".35"/><path d="M54 0C47-5 39-14 40-16 43-18 52-9 57-2Z" fill="#ff9fb0"/>
+      <path d="M62 2C56-9 53-21 58-23 64-25 71-12 72 0Z" fill="#fff6f0"/><path d="M62 2C56-9 53-21 58-23 64-25 71-12 72 0Z" fill="url(#gBall)" opacity=".35"/><path d="M64-1C60-9 58-17 60-18 63-18 67-9 68-2Z" fill="#ff9fb0"/></g>
+      <ellipse cx="62" cy="40" rx="15" ry="12" fill="#fff6f0"/>
+      <ellipse cx="65" cy="19" rx="20" ry="17" fill="#fff6f0"/><ellipse cx="65" cy="19" rx="20" ry="17" fill="url(#gBall)" opacity=".3"/>
+      <path d="M44 17C43-1 54-5 65-5 77-5 87 1 86 15 80 11 73 10 65 10 57 10 50 12 44 17Z" fill="#ec2f50"/><path d="M44 17C43-1 54-5 65-5 77-5 87 1 86 15 80 11 73 10 65 10 57 10 50 12 44 17Z" fill="url(#gBall)"/>
+      <g fill="#ffe08a"><ellipse cx="52" cy="7" rx="1.2" ry="1.900"/><ellipse cx="61" cy="5" rx="1.200" ry="1.900"/><ellipse cx="71" cy="5" rx="1.200" ry="1.900"/><ellipse cx="80" cy="8" rx="1.200" ry="1.900"/></g>
+      <path d="M65 1C61 4 56 2 54-2 58-2 61-4 63-7L67-7C69-4 73-2 77-2 74 2 69 4 65 1Z" fill="#62a545"/>
+      <g fill="#b3152f"><ellipse cx="65" cy="20" rx="2.700" ry="3.400"/><ellipse cx="79" cy="20" rx="2.500" ry="3.400"/></g><g fill="#fff"><circle cx="64.200" cy="18.600" r="1.100"/><circle cx="78.200" cy="18.600" r="1.100"/></g>
+      <path d="M70.800 23.500h3.400l-1.700 1.900z" fill="#f0627c"/><path d="M69.500 26.500q1.500 1.800 3 0 1.500 1.800 3 0" fill="none" stroke="#54260f" stroke-width="1.200" stroke-linecap="round"/>
+      <g fill="#ff7f8e" opacity=".55"><ellipse cx="59" cy="26" rx="3.600" ry="2.200"/><ellipse cx="82" cy="25.500" rx="2.600" ry="2"/></g>
+      <path d="M92 28 86 41" stroke="#2f150a" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="34" rx="5" ry="4" fill="#fff6f0"/>
       <path d="M6 34h14l6 8h62l12-6c12 0 24 8 25 22 0 4-2 6-6 6H12C8 64 5 50 6 34Z" fill="url(#gCar2)"/><path d="M92 43c9-4 20 0 25 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M30 46h52" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".5"/>
       <rect x="2" y="23" width="19" height="10" rx="3" fill="url(#gCream)"/>
       <circle cx="61" cy="54" r="9.500" fill="url(#gCream)"/><text x="61" y="60" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="17" fill="#a81b37">9</text>
@@ -259,7 +267,7 @@ footer p{margin:14px 0 0;font:700 15px var(--race);color:var(--soft)}
     </div>
   </section>
 
-  <div class="track" aria-hidden="true"><div class="kart"><svg class="bob" viewBox="0 0 130 78"><use href="#kart"/></svg></div></div>
+  <div class="track" aria-hidden="true"><div class="kart"><svg class="bob" viewBox="0 -25 130 103"><use href="#kart" y="-25" width="130" height="103"/></svg></div></div>
 
   <!-- ===== 플래그 룰 ===== -->
   <div class="sec"><h2>FLAG RULES</h2><small>GREEN, RED, NOTE</small></div>
@@ -300,7 +308,7 @@ const CONFIG = {
     { no:'2', theme:'sky', kick:'TISTORY BLOG', title:'CHAMPION', desc:'No.9 NINE X Dr. RUBY - 패독 사내연애', go:'ENTER BLOG',
       url:'https://nyngrub.tistory.com/', img:'images/champion.jpg', pos:'center 34%' },
     { no:'3', theme:'pudding', kick:'PALELY HOME', title:'VICTORY', desc:'캐, 유저 프롬프트', go:'ENTER HOME',
-      url:'https://palely.me/@ch3stnut/#user', img:'' }   // 사진을 비우면 케이크 시상대 그림
+      url:'https://palely.me/@ch3stnut/#user', img:'images/victory.jpg', pos:'35% 0%' }   // 사진을 비우면 케이크 시상대 그림
   ],
   garage : [
     { ic:'🐈‍⬛', title:"NINE's iPhone", sub:'No.9 SMARTPHONE', url:'https://chacha-i.github.io/smartphone-/' },
